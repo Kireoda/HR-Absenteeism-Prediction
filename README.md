@@ -17,13 +17,13 @@ The aim of this project is to analyse historical absenteeism data and develop a 
 - Generate insights and recommendations to support HR decision-making.
 
 ## Dataset
-**Source:** [Insert dataset source]
+**Source:** https://archive.ics.uci.edu/dataset/445/absenteeism+at+work
 
-**Description:** [Insert dataset description]
+**Description:** The dataset contains 740 records of employee absenteeism from a courier company in Brazil, covering the period from July 2007 to July 2010. It includes 21 variables relating to employees, such as age, education, distance from work, workload, reasons for absence and time spent absent. The dataset contains both numerical and categorical data.
 
 **Format:** CSV
 
-**Target Variable:** [Insert target variable]
+**Target Variable:** Absenteeism time in hours: represents the number of hours an employee was absent from work. This will be used as the target variable for the regression models.
 
 ## Technologies Used
 - Python
