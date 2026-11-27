@@ -43,6 +43,7 @@ HR-Absenteeism-Prediction/
 ├── notebooks/
 │   ├── Anastasija_Raivis_Project.ipynb
 │   └── DataAnalysis.ipynb
+├── DataAnalysis.html
 ├── .gitignore
 ├── README.md
 └── requirements.txt
@@ -100,7 +101,15 @@ The test results for the original `(32,)` MLPRegressor were:
 - RMSE: 17.738 hours
 - R²: 0.067
 
-A separate CV-only neural-network comparison found that `(16,)` had the lowest grouped-CV MAE at 5.124 hours. The test results above belong to the original `(32,)` configuration.
+A separate CV-only neural-network comparison found that `(16,)` had the lowest grouped-CV MAE at 5.124 hours. The `(32,)` MLP test evaluation had already been recorded before this additional comparison, so those test results were not replaced or retuned.
+
+## Findings and Recommendations
+
+Most recorded absences were short, with a median duration of 3 hours. Medical consultations, dental consultations and physiotherapy were common reasons for absence. Most numerical variables had weak correlations with absenteeism hours, so these relationships should not be treated as causes of absence.
+
+The median baseline performed better than every trained model during grouped cross-validation. The current models should therefore not be used for individual absence-hour predictions. The results can still support general workforce planning, such as considering common absence patterns and allowing for occasional longer absences when planning staffing and workloads.
+
+The project also shows the importance of keeping accurate absence records and collecting information that can support future analysis. In particular, the lack of an exact absence date limits time-based validation.
 
 ## Interpretation and Limitations
 
@@ -110,7 +119,7 @@ The median baseline performed better on MAE because predicting the median is a s
 
 The grouped validation tested whether the models could predict absence hours for employees not encountered during training. There were 36 employee groups, so results varied between folds. An ordinary random-split comparison was included as a secondary check, but it may be optimistic because the same employee can appear in both fitting and validation folds.
 
-The current models are not reliable enough for individual absence-hours predictions. The dataset does not contain an exact absence date, and the availability of workload and hit-target information at the intended prediction time would need to be confirmed. MLPRegressor early stopping also creates an internal validation split without employee-group information.
+The current models are not reliable enough for individual absence-hours predictions. The dataset does not contain an exact absence date, and the availability of workload and hit-target information at the intended prediction time is uncertain. MLPRegressor early stopping also creates an internal validation split without employee-group information.
 
 ## How to Run
 
