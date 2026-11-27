@@ -1,31 +1,27 @@
-
 # HR Absenteeism Prediction
 
 ## Project Overview
-This project focuses on workforce management within the Human Resources (HR) domain. It uses data analytics and predictive modelling to analyse employee absenteeism and identify patterns that may help organisations improve workforce planning and decision-making.
+
+This project analysed employee absenteeism data using data preparation, exploratory analysis, feature engineering and predictive modelling. The response variable was absenteeism time in hours.
+
+The project was completed for Continuous Assessment 2 of the Data Science module at Dundalk Institute of Technology.
 
 ## Business Problem
-Employee absenteeism can contribute to understaffing, increased workload for other employees, reduced productivity, and increased operational costs.
 
-The aim of this project is to analyse historical absenteeism data and develop a predictive model to support workforce management decisions. This project is for the Data Science Continuous Assessment 2
-
-## Objectives
-- Collect and prepare relevant workforce data.
-- Analyse absenteeism patterns and relationships between variables.
-- Identify relevant features for predictive modelling.
-- Develop and evaluate predictive models.
-- Generate insights and recommendations to support HR decision-making.
+Employee absenteeism can lead to understaffing, increased workloads and reduced productivity. This project investigated the factors recorded in the dataset and assessed whether absenteeism hours could be predicted using available employee and work-related information.
 
 ## Dataset
-**Source:** https://archive.ics.uci.edu/dataset/445/absenteeism+at+work
 
-**Description:** The dataset contains 740 records of employee absenteeism from a courier company in Brazil, covering the period from July 2007 to July 2010. It includes 21 variables relating to employees, such as age, education, distance from work, workload, reasons for absence and time spent absent. The dataset contains both numerical and categorical data.
+**Source:** [UCI Absenteeism at Work dataset](https://archive.ics.uci.edu/dataset/445/absenteeism+at+work)
 
-**Format:** CSV
+The dataset contains 740 records from a courier company in Brazil. The records cover the period from July 2007 to July 2010 and contain 21 variables, including employee information, working conditions, reasons for absence and absenteeism time.
 
-**Target Variable:** Absenteeism time in hours: represents the number of hours an employee was absent from work. This will be used as the target variable for the regression models.
+The original dataset was preserved. The 34 additional duplicate records were retained because the data does not contain an exact absence date or a unique absence-event identifier. Identical rows could therefore represent separate absence events for the same employee.
+
+The target variable was **Absenteeism time in hours**.
 
 ## Technologies Used
+
 - Python
 - Jupyter Notebook
 - Pandas
@@ -35,20 +31,25 @@ The aim of this project is to analyse historical absenteeism data and develop a 
 - Scikit-learn
 
 ## Project Structure
+
 ```text
 HR-Absenteeism-Prediction/
 ├── data/
-│   └── dataProject.csv
+│   ├── Absenteeism_at_work.csv
+│   ├── dataProject.csv
+│   └── prepared_model_data.csv
+├── docs/
+│   └── Attribute Information.docx
 ├── notebooks/
 │   ├── Anastasija_Raivis_Project.ipynb
 │   └── DataAnalysis.ipynb
-├── DataAnalysis.html
+├── .gitignore
 ├── README.md
-├── requirements.txt
-└── .gitignore
+└── requirements.txt
 ```
 
 ## Data Analytics Lifecycle
+
 1. Business Understanding
 2. Data Collection
 3. Data Cleaning and Preparation
@@ -57,31 +58,79 @@ HR-Absenteeism-Prediction/
 6. Predictive Modelling and Evaluation
 7. Findings and Recommendations
 
-## Models
-[Insert models developed and compared]
+## Data Preparation
 
-## Evaluation
-[Insert evaluation metrics and model results]
+The data preparation notebook checked the structure, data types, duplicate records, unusual values and potential outliers. The 34 identical records were retained. The cleaned dataset contains 740 rows and 21 columns and was saved as `data/dataProject.csv`.
 
-## Findings and Recommendations
-[Insert key findings and business recommendations]
+The original employee ID was kept for employee-grouped validation but was not used as a predictor. The response variable and ID were also excluded from the explanatory variables used by the models.
+
+## Predictive Modelling
+
+The models compared were:
+
+- Mean DummyRegressor baseline
+- Median DummyRegressor baseline
+- Linear Regression
+- Decision Tree Regression
+- Random Forest Regression
+- MLPRegressor
+
+Categorical variables were encoded inside scikit-learn pipelines. Numerical variables were scaled for the neural network. This meant that preprocessing was fitted within the training part of each validation fold.
+
+Because employees have repeated records, the main evaluation used an approximately 80/20 employee-grouped train-test split and five-fold GroupKFold cross-validation. This tested how well the models could predict absence hours for employees not encountered during training. The same grouped folds were used for every model.
+
+## Results
+
+The grouped cross-validation results were:
+
+| Model | Mean MAE (hours) | Mean RMSE (hours) | Mean R² |
+|---|---:|---:|---:|
+| Median DummyRegressor | 4.812 | 11.832 | -0.108 |
+| MLPRegressor `(32,)` | 5.375 | 11.361 | -0.026 |
+| Mean DummyRegressor | 5.455 | 11.448 | -0.040 |
+| Random Forest Regression | 6.264 | 11.958 | -0.174 |
+| Decision Tree Regression | 7.409 | 15.031 | -1.354 |
+| Linear Regression | 8.470 | 13.420 | -0.612 |
+
+The median DummyRegressor was the best overall model because it had the lowest grouped-CV MAE. The original `(32,)` MLPRegressor was the best trained model in the main comparison, but it did not outperform the median baseline on MAE.
+
+The test results for the original `(32,)` MLPRegressor were:
+
+- MAE: 8.699 hours
+- RMSE: 17.738 hours
+- R²: 0.067
+
+A separate CV-only neural-network comparison found that `(16,)` had the lowest grouped-CV MAE at 5.124 hours. The test results above belong to the original `(32,)` configuration.
+
+## Interpretation and Limitations
+
+The target was strongly right-skewed. The mean absenteeism time was 6.92 hours, the median was 3 hours and the maximum was 120 hours. The long absences had a large effect on RMSE and R².
+
+The median baseline performed better on MAE because predicting the median is a strong simple approach when the target is skewed. The results suggest that the selected predictors did not provide enough information for the trained models to beat the median baseline. This result alone does not identify one definite cause of the poor performance.
+
+The grouped validation tested whether the models could predict absence hours for employees not encountered during training. There were 36 employee groups, so results varied between folds. An ordinary random-split comparison was included as a secondary check, but it may be optimistic because the same employee can appear in both fitting and validation folds.
+
+The current models are not reliable enough for individual absence-hours predictions. The dataset does not contain an exact absence date, and the availability of workload and hit-target information at the intended prediction time would need to be confirmed. MLPRegressor early stopping also creates an internal validation split without employee-group information.
 
 ## How to Run
+
 1. Clone the repository.
 2. Create and activate a Python virtual environment.
-3. Install dependencies:
+3. Install the dependencies:
 
    ```bash
    pip install -r requirements.txt
    ```
 
-4. Open the Jupyter notebooks in the `notebooks/` directory.
-5. Run the notebook cells in order.
+4. Open `notebooks/Anastasija_Raivis_Project.ipynb` and run its cells in order to complete data collection and preparation.
+5. Open `notebooks/DataAnalysis.ipynb` and run its cells in order to complete the exploratory analysis, feature engineering and predictive modelling stages.
 
 ## Authors
+
 - Anastasija Bernsteine
 - Raivis Krumins
 
 ## Module
+
 Data Science – CA2  
 Dundalk Institute of Technology
