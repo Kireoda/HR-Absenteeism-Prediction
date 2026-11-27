@@ -134,3 +134,19 @@ The current models are not reliable enough for individual absence-hours predicti
 
 Data Science – CA2  
 Dundalk Institute of Technology
+
+## References
+
+UCI Machine Learning Repository (2012) *Absenteeism at Work*. Available at: https://archive.ics.uci.edu/dataset/445/absenteeism (Accessed: 27 November 2026).
+
+Pandas (n.d.) *Pandas documentation*. Available at: https://pandas.pydata.org/docs/ (Accessed: 27 November 2026).
+
+NumPy (n.d.) *NumPy documentation*. Available at: https://numpy.org/doc/ (Accessed: 27 November 2026).
+
+Matplotlib (n.d.) *Matplotlib documentation*. Available at: https://matplotlib.org/stable/ (Accessed: 27 November 2026).
+
+Seaborn (n.d.) *Seaborn documentation*. Available at: https://seaborn.pydata.org/ (Accessed: 27 November 2026).
+
+Scikit-learn (n.d.) *Scikit-learn documentation*. Available at: https://scikit-learn.org/stable/ (Accessed: 27 November 2026).
+
+Data School (2015) *Data science in Python: pandas, seaborn, scikit-learn* [YouTube video]. Available at: https://www.youtube.com/watch?v=3ZWuPVWq7p4 (Accessed: 27 November 2026).
